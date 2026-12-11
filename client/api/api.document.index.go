@@ -6,10 +6,10 @@ import (
 
 func newDocumentIndexFunc(transport Transport) DocumentIndex {
 	return func(index string, doc Doc, o ...func(*DocumentIndexRequest)) (*Response, error) {
-		body:=doc.Content()
+		body := doc.Content()
 		r := DocumentIndexRequest{BaseRequest: BaseRequest{Index: index, Body: &body}}
-		r.uris=r.getUris
-		r.method=r.getMethod
+		r.uris = r.getUris
+		r.method = r.getMethod
 		for _, f := range o {
 			f(&r)
 		}
@@ -41,9 +41,8 @@ type DocumentIndexRequest struct {
 func (r *DocumentIndexRequest) getMethod() string {
 	if r.DocumentID != "" {
 		return http.MethodPut
-	} else {
-		return http.MethodPost
 	}
+	return http.MethodPost
 }
 
 func (r *DocumentIndexRequest) getUris() []string {

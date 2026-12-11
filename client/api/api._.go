@@ -13,11 +13,12 @@ type API struct {
 type Document struct {
 	Index DocumentIndex
 	Bulk  DocumentBulk
-	Get	Get
+	Get   Get
 }
 
 type Searcher struct {
 	Search Search
+	Render Render
 }
 
 type Indexer struct {
@@ -27,7 +28,7 @@ type Indexer struct {
 	Exists      IndexExists
 	AliasExists AliasExists
 	AliasGet    AliasGet
-	Aliases Aliases
+	Aliases     Aliases
 	SettingsGet SettingsGet
 }
 
@@ -40,10 +41,11 @@ func New(t Transport) *API {
 		Document: &Document{
 			Index: newDocumentIndexFunc(t),
 			Bulk:  newDocumentBulkFunc(t),
-			Get:newDocumentGetFunc(t),
+			Get:   newDocumentGetFunc(t),
 		},
 		Searcher: &Searcher{
-			Search:newSearchFunc(t),
+			Search: newSearchFunc(t),
+			Render: newRenderSearchFunc(t),
 		},
 		Indexer: &Indexer{
 			Create:      newIndexCreteFunc(t),
@@ -53,20 +55,19 @@ func New(t Transport) *API {
 			AliasExists: newAliasExistsFunc(t),
 			AliasGet:    newAliasGetFunc(t),
 			SettingsGet: newSettingsGet(t),
-			Aliases: newAliasesFunc(t),
+			Aliases:     newAliasesFunc(t),
 		},
 		Cat: &Cat{
 			Indices: newCatIndices(t),
 		},
-		Ping :newPingFunc(t),
+		Ping: newPingFunc(t),
 	}
 }
 
 var (
-	MethodPostFunc=func() string{return http.MethodPost}
-	MethodPutFunc=func() string{return http.MethodPut}
-	MethodGetFunc=func() string{return http.MethodGet}
-	MethodDeleteFunc=func() string{return http.MethodDelete}
-	MethodHeadFunc=func() string{return http.MethodHead}
-
+	MethodPostFunc   = func() string { return http.MethodPost }
+	MethodPutFunc    = func() string { return http.MethodPut }
+	MethodGetFunc    = func() string { return http.MethodGet }
+	MethodDeleteFunc = func() string { return http.MethodDelete }
+	MethodHeadFunc   = func() string { return http.MethodHead }
 )

@@ -33,8 +33,6 @@ type BaseRequest struct {
 func (b *BaseRequest) Do(ctx context.Context, transport Transport) (*Response, error) {
 	httpRequest, err := http.NewRequest(b.getMethod(), strings.Join(b.getUris(), "/"), nil)
 	b.addParams(httpRequest)
-
-	//Accept+";compatible-with=7"
 	if err != nil {
 		return nil, err
 	} else if ctx != nil {
