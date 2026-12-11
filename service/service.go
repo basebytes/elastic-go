@@ -2,13 +2,14 @@ package service
 
 import (
 	"errors"
+	"net/http"
+	"sort"
+	"strings"
+
 	"github.com/basebytes/elastic-go/client"
 	"github.com/basebytes/elastic-go/client/api"
 	"github.com/basebytes/elastic-go/client/entity"
 	"github.com/basebytes/elastic-go/service/constructor"
-	"net/http"
-	"sort"
-	"strings"
 )
 
 type Service struct {
@@ -209,5 +210,15 @@ func (service *Service) CatIndices(indices string) ([]*entity.IndexInfo, error) 
 		}
 	}
 
+	return result, err
+}
+
+func (service *Service) Render(templateId string, params map[string]interface{}) (*entity.RenderResult, error) {
+	var result *entity.RenderResult
+	render := service.client.Searcher.Render
+	resp, err := render(templateId, render.WithParam(params))
+	if err == nil {
+		err = resp.Result(&result)
+	}
 	return result, err
 }
